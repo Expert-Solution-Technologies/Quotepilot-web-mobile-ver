@@ -361,87 +361,45 @@
 
   .hidden { display: none !important; }
 
-  /* View Toggle */
-  .view-toggle-bar {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0;
-    margin-bottom: 16px;
-  }
-  .view-toggle-btn {
-    padding: 8px 22px;
-    font-size: 13px;
-    font-weight: 600;
-    border: 1.5px solid #185FA5;
-    background: #fff;
-    color: #185FA5;
-    cursor: pointer;
-    transition: background 0.15s, color 0.15s;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    letter-spacing: 0.2px;
-  }
-  .view-toggle-btn:first-child {
-    border-radius: 8px 0 0 8px;
-    border-right: none;
-  }
-  .view-toggle-btn:last-child {
-    border-radius: 0 8px 8px 0;
-    border-left: 1.5px solid #185FA5;
-  }
-  .view-toggle-btn.active {
-    background: #185FA5;
-    color: #fff;
-  }
-  .view-toggle-btn:not(.active):hover {
-    background: #E6F1FB;
-  }
+  /* Responsive: mobile adjustments */
+  @media (max-width: 600px) {
+    .app {
+      padding: 12px 10px;
+    }
+    .header {
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .logo-text h1 { font-size: 17px; }
+    .logo-text p { font-size: 11px; }
+    .logo-mark { width: 34px; height: 34px; font-size: 15px; }
+    .badge { font-size: 10px; padding: 4px 8px; }
 
-  /* Mobile mode styles */
-  body.mobile-view .app {
-    max-width: 390px;
-    padding: 16px 12px;
+    .chat-wrap { border-radius: 12px; min-height: 0; flex: 1; }
+    .chat-messages { padding: 14px 12px 10px; gap: 14px; }
+
+    .bubble { max-width: 88%; font-size: 13px; padding: 10px 13px; }
+    .avatar { width: 28px; height: 28px; font-size: 12px; }
+
+    .input-area { padding: 10px 12px; }
+    #user-input { font-size: 16px; padding: 9px 12px; } /* 16px prevents iOS zoom */
+    .send-btn { width: 40px; height: 40px; font-size: 16px; }
+    .attach-label { font-size: 11px; }
+    .attach-btn { font-size: 11px; padding: 4px 9px; }
+    .sample-chip { font-size: 11px; padding: 4px 10px; }
+
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    .pdf-card { padding: 14px; }
+    .pdf-table { font-size: 9px; }
+    .pdf-total { font-size: 12px; }
+    .download-btn { font-size: 13px; }
+    .new-quote-btn { font-size: 12px; }
   }
-  body.mobile-view .header {
-    padding: 14px 16px;
-    border-radius: 12px;
-    margin-bottom: 14px;
-  }
-  body.mobile-view .logo-text h1 { font-size: 17px; }
-  body.mobile-view .logo-text p { font-size: 11px; }
-  body.mobile-view .logo-mark { width: 34px; height: 34px; font-size: 15px; }
-  body.mobile-view .badge { font-size: 10px; padding: 4px 8px; }
-
-  body.mobile-view .chat-wrap { border-radius: 12px; min-height: 420px; }
-  body.mobile-view .chat-messages { padding: 16px 12px 10px; gap: 14px; }
-
-  body.mobile-view .bubble { max-width: 88%; font-size: 13px; padding: 10px 13px; }
-  body.mobile-view .avatar { width: 28px; height: 28px; font-size: 12px; }
-
-  body.mobile-view .input-area { padding: 10px 12px; }
-  body.mobile-view #user-input { font-size: 14px; padding: 9px 12px; }
-  body.mobile-view .send-btn { width: 40px; height: 40px; font-size: 16px; }
-  body.mobile-view .attach-label { font-size: 11px; }
-  body.mobile-view .attach-btn { font-size: 11px; padding: 4px 9px; }
-  body.mobile-view .sample-chip { font-size: 11px; padding: 4px 10px; }
-
-  body.mobile-view .summary-grid { grid-template-columns: repeat(2, 1fr); }
-  body.mobile-view .pdf-card { padding: 14px; }
-  body.mobile-view .pdf-table { font-size: 9px; }
-  body.mobile-view .pdf-total { font-size: 12px; }
-  body.mobile-view .download-btn { font-size: 13px; }
-  body.mobile-view .new-quote-btn { font-size: 12px; }
 </style>
 </head>
 <body>
-<div class="view-toggle-bar">
-    <button class="view-toggle-btn active" id="btn-web" onclick="setView('web')">🖥 Web Version</button>
-    <button class="view-toggle-btn" id="btn-mobile" onclick="setView('mobile')">📱 Mobile Version</button>
-  </div>
-
-  <div class="app">
+<div class="app">
 
   <!-- Header -->
   <div class="header">
@@ -827,18 +785,6 @@ Property Manager, 47 Collins St`
     `);
     chat.scrollTop = chat.scrollHeight;
     processingDone = true;
-  }
-
-  function setView(mode) {
-    if (mode === 'mobile') {
-      document.body.classList.add('mobile-view');
-      document.getElementById('btn-mobile').classList.add('active');
-      document.getElementById('btn-web').classList.remove('active');
-    } else {
-      document.body.classList.remove('mobile-view');
-      document.getElementById('btn-web').classList.add('active');
-      document.getElementById('btn-mobile').classList.remove('active');
-    }
   }
 
   function resetChat() {
